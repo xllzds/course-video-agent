@@ -1,0 +1,278 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>课页 · 教材视频助手</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#152e3c;font:15px/1.7 "Microsoft YaHei",sans-serif}button,input,textarea{font:inherit}button,a{cursor:pointer;color:#076c62;font-weight:600;text-decoration:none}button{background:white;border:1px solid #d9e3e6;border-radius:10px;padding:9px 18px}button:hover,a:hover{color:#14a389;border-color:#14a389}button:disabled{opacity:.48;cursor:default}.primary{background:#096d61;color:white;border-color:#096d61}.primary:hover{background:#08594e;color:white}header,.row,nav,.brand,.step{display:flex;align-items:center;gap:12px}header{background:white;padding:17px max(5%,calc((100% - 1140px)/2));border-bottom:1px solid #e6eaed;justify-content:space-between}.brand{font-size:20px;font-weight:bold}.brand svg{width:36px}small,.muted{font-size:14px;color:#607481;font-weight:400}.local{color:#167564;font-size:14px}.local:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#18a889;margin-right:9px}main{width:min(1140px,91%);margin:auto}#home{max-width:940px;margin:6vh auto 40px}h1,h2,h3,p{margin:0}h1{font-size:36px;letter-spacing:-1px}h2{font-size:21px}h3{font-size:17px}.hero{text-align:center;margin-bottom:32px}.hero p{color:#627584;margin-top:8px;font-size:16px}.card{background:white;border:1px solid #e1e7ea;border-radius:20px;padding:24px;box-shadow:0 8px 24px #19354e05}.drop{background:#f4faf8;border:1.5px dashed #9bc6bd;text-align:center;padding:32px 12px;border-radius:13px}.drop.hover{background:#def6ee}.drop svg{display:block;margin:0 auto 12px;width:74px}.drop .primary{margin-top:16px;min-width:144px}.row{flex-wrap:wrap}.range{padding:19px 0 0}.range input,#jump{width:90px;padding:6px 8px;border:1px solid #d5dfe2;border-radius:8px}.sample{display:flex;align-items:center;gap:20px;margin-top:20px;padding:19px 24px}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.chip{display:inline-block;background:#dff4ed;color:#126759;font-size:13px;padding:3px 10px;border-radius:6px;margin-bottom:5px}.cover{display:block;width:104px;border-radius:10px}.step{padding:27px 0 17px}.step h2{font-size:20px}.panes{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panes>.card{min-width:0;padding:20px}.sheet{background:#e9eef1;border-radius:12px;display:grid;place-items:center;padding:18px;height:clamp(410px,60vh,740px);margin-top:18px}.sheet img{height:100%;width:100%;min-height:0;object-fit:contain;display:block}.sheet{grid-template-rows:100%;grid-template-columns:100%}nav{border-bottom:1px solid #dfe6e8;gap:20px;margin-bottom:16px}nav button{border:0;border-radius:0;padding:8px 3px 12px;color:#647889}nav .on{border-bottom:3px solid #097867;color:#097867}textarea,pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;font-size:16px;background:#f7f9fa;border:1px solid #dde6e9;border-radius:12px;color:#1b3342;width:100%;padding:16px;resize:vertical;font-family:inherit}textarea{height:190px;margin-top:14px}pre{max-height:55vh;overflow:auto}label{cursor:pointer}input[type=checkbox]{accent-color:#096d61;width:16px;height:16px;vertical-align:middle}.actions{margin-top:15px}.actions button{flex:1}#images img{max-width:100%;border-radius:10px}#images a{display:block;margin:12px 0}#images{max-height:56vh;overflow:auto}#status:not(:empty){background:#ecf8f3;border:1px solid #b0dfce;padding:12px 18px;color:#096d61;border-radius:12px;margin:16px auto;overflow-wrap:anywhere}#status.error:not(:empty){background:#fff2e7;border-color:#f6c592;color:#973c10}#result{margin-top:18px}video{width:100%;border-radius:12px;max-height:55vh;background:#0b2033;margin-top:16px}footer{text-align:center;color:#74848e;margin:26px auto;font-size:13px}#jump{width:67px}.count{text-align:right}.sep{margin:14px 0;border-top:1px solid #e6ebee}#filename{font-size:17px;font-weight:600}[hidden]{display:none!important}
+@media(max-width:780px){.panes{grid-template-columns:1fr}.brand small,.cover,.local:before{display:none}h1{font-size:28px}.sample,.step{flex-wrap:wrap}.sheet{height:400px}.card{padding:16px}.sample .grow{min-width:160px}nav{gap:10px}header{padding:13px 5%}button{padding:8px 12px}}
+</style></head><body>
+<header><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#096d61"/><path d="M9 10Q16 9 20 13Q24 9 31 10V29Q24 28 20 31Q16 28 9 29Z" fill="#cdf7e7"/><path d="M17 15L25 20L17 25Z" fill="#096d61"/></svg>课页 <small>教材视频助手</small></div><div class="local">本机运行</div></header>
+<main><div id="status" role="status"></div>
+<div id="home"><div class="hero"><h1>从一页教材开始制作微课</h1><p>导入 PDF 或教材图片，核对讲稿，查看逐句分镜，生成教学动画。</p></div>
+<div class="card"><div class="drop" id="drop">
+<svg viewBox="0 0 80 78"><rect x="10" y="13" width="48" height="58" rx="7" fill="#b9e4d9" transform="rotate(-13 34 42)"/><rect x="22" y="5" width="47" height="61" rx="7" fill="white" stroke="#469b8b" stroke-width="2"/><path d="M32 20h25M32 28h16" stroke="#86bcb0" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="53" r="18" fill="#096d61"/><path d="M54 61V45M47 52L54 45L61 52" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/></svg>
+<h2 id="prompt">拖入 PDF 或教材图片</h2><p class="muted">支持 JPG、PNG、WebP、BMP、TIFF，可直接粘贴截图（Ctrl + V）</p>
+<input type="file" accept="application/pdf,.pdf,.jpeg,.jpg,.png,.webp,.bmp,.tif,.tiff" hidden id="pdf"><button id="pick" class="primary">选择 PDF 或图片</button> <button id="start" hidden>开始解析</button></div>
+<div class="row range" id="range"><b>解析范围</b><input type="number" id="first" min="1" value="1" aria-label="起始页"> 至 <input type="number" id="last" min="1" placeholder="自动" aria-label="结束页"><span class="muted">PDF 最多连续 20 页，单个文件不超过 100 MB</span></div>
+<div style="margin-top:15px" id="options"><label><input type="checkbox" id="force"> 强制识别 PDF 页面文字</label> <small>默认自动识别扫描页。文字缺失或乱码时可勾选。</small></div>
+<div id="imageMode" hidden style="margin-top:15px">图片会自动在本机识别文字，无需转换格式。</div></div>
+<div class="card sample" id="restored" hidden><div class="grow"><h3>已恢复的教材</h3><small>点击标题继续，无需再次上传</small></div><div class="row" id="restoreLinks"></div></div>
+<div class="card sample"><svg class="cover" viewBox="0 0 115 88"><rect width="115" height="88" rx="10" fill="#132f43"/><path d="M37 11v10l-6 4 12 6-12 6 6 4v13h42M37 54v8l-9 10M37 75v6" fill="none" stroke="#5ee7bf" stroke-width="2.5"/><circle cx="37" cy="54" r="4" fill="#fff"/><rect x="67" y="40" width="33" height="28" rx="6" fill="#25516a"/><text x="74" y="59" fill="#ffca75" font-size="14">D2</text></svg><div class="grow"><div class="chip">内置示例 · 3 页</div><h3>嵌入式入门：GPIO 按键输入</h3><small>没有教材也可以体验完整流程</small></div><button id="demo">试用示例教材 →</button></div></div>
+<div id="work" hidden>
+<div class="step"><div class="grow"><div id="filename"></div><small id="info"></small></div><a id="json" download>导出解析结果</a><button id="back">更换教材</button></div>
+<div class="panes"><div class="card"><div class="row"><h3 class="grow">原页预览</h3><button id="prev" aria-label="上一页">‹</button><input type="number" id="jump" aria-label="当前页"><button id="next" aria-label="下一页">›</button></div><div class="sheet"><img alt="教材原页" id="page"></div></div>
+<div class="card"><nav><button class="on" data-tab="draft">视频讲稿</button><button data-tab="text">校对原文</button><button data-tab="images">插图</button></nav>
+<div id="draft"><h3>核对第 <span id="num"></span> 页讲稿</h3><p class="muted" id="hint"></p>
+<div id="mode" class="chip"></div><div class="muted" id="basis"></div>
+<details id="citations" hidden><summary style="cursor:pointer;color:#096d61">查看教材依据</summary><div id="quotes" style="max-height:210px;overflow:auto;overflow-wrap:anywhere"></div></details>
+<textarea style="height:240px" placeholder="当前主题未匹配离线讲解。可在校对原文中选择 AI 改写，或在这里自行编写。" maxlength="300" aria-label="编辑视频讲稿" id="script"></textarea><div class="count muted" id="count"></div><div class="sep"></div>
+<div class="row"><b>画面</b><label><input type="radio" checked name="style" id="anim"> 教学动画</label><label><input type="radio" name="style" id="still"> 原页讲读</label></div>
+<details id="story" style="margin:12px 0">
+<summary style="cursor:pointer;color:#096d61;font-weight:bold">编辑分镜与预览</summary>
+<div class="row actions"><button id="design">AI 规划分镜</button><button id="autoPlan">恢复自动分镜</button></div>
+<p class="muted" id="designInfo"></p>
+<div class="row actions"><select id="shotId" aria-label="选择镜头" style="width:100%;font:inherit;padding:8px"></select></div>
+<p id="shotLine" style="margin:8px 0"></p>
+<img id="frame" alt="分镜预览" style="display:block;width:100%;border-radius:12px" hidden>
+<label class="muted">拖动预览句内进度 <input style="width:56%;vertical-align:middle;accent-color:#096d61" type="range" id="scrub" min="0" max="100" value="92"></label>
+<div class="row actions"><select id="kind" aria-label="画面形式" style="padding:8px;font:inherit"><option value="auto">系统自动</option><option value="flow">流程图</option><option value="tree">分类图</option><option value="versus">双栏对比</option><option value="cycle">循环图</option><option value="bits">位序列</option></select>
+<input id="shotTitle" maxlength="18" aria-label="分镜标题" placeholder="图解标题" style="min-width:110px;flex:1;padding:8px"></div>
+<textarea style="height:116px" id="labels" aria-label="图中标签" placeholder="每行一个标签"></textarea>
+<div class="muted" id="rule"></div><button id="applyShot" style="width:100%;margin-top:10px">应用到当前镜头</button>
+<p class="muted" id="shotNote" role="status"></p>
+</details>
+<p id="visualHint" class="muted">按讲稿匹配动态图解，未匹配的句子逐段高亮。</p>
+<label><input id="voice" type="checkbox"> 添加中文配音（联网）</label><p class="muted" id="privacy">默认无声。勾选后优先复用本教材相同讲稿的配音。</p>
+<div class="row actions"><button id="reset">还原讲稿</button><button id="make" class="primary">生成本页视频</button></div></div>
+<div id="text" hidden>
+<h3>核对识别结果</h3><p class="muted" id="fixes"></p>
+<textarea aria-label="校对原文" id="source" style="height:245px"></textarea>
+<details><summary>对照最初识别结果</summary><pre id="original"></pre></details>
+<div class="row actions"><button id="offline">离线重写</button><button id="ai" class="primary">AI 改写</button></div>
+<p id="cloudInfo" class="muted" style="margin-top:10px"></p>
+<p class="muted">离线重写只支持部分嵌入式主题。重写成功会保存校对文字并更新讲稿。</p>
+<button id="quote" style="margin-top:12px">仅摘录前 180 字</button>
+</div><div id="images" hidden></div></div></div>
+<div id="result" class="card" hidden><div class="row"><h2 class="grow" id="videoTitle">本页视频</h2><a id="timeline" download="时间轴.json">下载时间轴</a><a id="mp4" download="微课.mp4">下载 MP4</a><a id="srt" download="微课.srt">下载字幕</a></div><video id="player" controls playsinline></video></div>
+</div><footer>文件保存在本机项目的 output / books 目录。请使用有权处理的教材。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+let file,book,index,edits,sources,busy=false,hasAI=false
+fetch('/config').then(r=>r.json()).then(c=>{
+ hasAI=c.cloud
+ $('cloudInfo').textContent=hasAI?'AI 改写需确认后才向 DeepSeek 发送本页校对文字，可能产生费用。':'未配置 DeepSeek。AI 改写需要在本机设置 DEEPSEEK_API_KEY 并重启。离线重写不需要密钥。'
+ $('design').disabled=!hasAI||!edits?.[index]?.trim();$('ai').disabled=!hasAI||busy
+})
+function status(msg,error=false){$('status').textContent=msg;$('status').className=error?'error':'';if(msg)window.scrollTo(0,0)}
+function wait(on){busy=on;document.querySelectorAll('button,input,textarea,select').forEach(x=>x.disabled=on);if(!on&&book)controls()}
+function choose(f){if(!f||busy)return;if(!/\.(pdf|jpe?g|png|webp|bmp|tiff?)$/i.test(f.name)||f.size>104857600)return status('请选取不超过 100 MB 的 PDF 或图片。',true);file=f;const image=!/\.pdf$/i.test(f.name);$('range').hidden=$('options').hidden=image;$('imageMode').hidden=!image;$('prompt').textContent=f.name;$('pick').textContent='重新选择';$('start').hidden=false;$('pick').className='';$('start').className='primary';status('')}
+document.addEventListener('paste',e=>{
+ if($('home').hidden||busy)return
+ const f=[...e.clipboardData.files].find(x=>x.type.startsWith('image/'))
+ if(f){e.preventDefault();choose(f)}
+})
+$('pick').onclick=()=>$('pdf').click()
+$('pdf').onchange=e=>choose(e.target.files[0])
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('hover')}
+$('drop').ondragleave=()=>$('drop').classList.remove('hover')
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('hover');choose(e.dataTransfer.files[0])}
+async function send(url,body,json=false){
+ const headers={'X-Local-Book':'1'};if(json)headers['Content-Type']='application/json'
+ let res,d
+ try{
+  res=await fetch(url,{method:'POST',headers,body})
+ }catch(e){
+  throw Error('网页与本机教材助手的连接已断开。请保持黑色启动窗口打开，若窗口已退出，请重新运行启动文件并使用新打开的网页。')
+ }
+ try{d=await res.json()}catch(e){throw Error('本机服务返回异常（'+res.status+'），请检查启动窗口提示。')}
+ if(!res.ok)throw Error(typeof d.detail==='string'?d.detail:'请检查页码和讲稿内容。')
+ return d
+}
+async function load(demo){
+ wait(true);status('正在本机解析教材，扫描页和图片会自动进行文字识别，每页可能需要几秒钟…')
+ try{
+ const f=demo?new File([await (await fetch('/demo')).blob()],'嵌入式入门 · GPIO 按键输入.pdf'):file
+ const form=new FormData();form.append('file',f)
+ const q=demo||$('range').hidden?'':'?first='+($('first').value||1)+($('last').value?'&last='+$('last').value:'')+'&ocr='+$('force').checked
+ displayBook(await send('/books'+q,form))
+ }catch(e){status(e.message,true)}finally{wait(false)}
+}
+function displayBook(data){
+ boards={};book=data
+ history.replaceState(null,'','?book='+book.id)
+ edits=book.pages.map(p=>p.script);sources=book.pages.map(p=>p.text)
+ $('home').hidden=true;$('work').hidden=false;$('filename').textContent=book.name
+ $('json').href='/books/'+book.id+'/document.json'
+ $('info').textContent='共 '+book.total+' 页　·　已解析第 '+book.pages[0].number+'–'+book.pages.at(-1).number+' 页　·　'+book.pages.reduce((s,p)=>s+p.images.length,0)+' 处位图'
+ show(0)
+}
+$('demo').onclick=()=>load(true);$('start').onclick=()=>load(false)
+function tab(id){for(const b of document.querySelectorAll('nav button')){const on=b.dataset.tab===id;b.classList.toggle('on',on);$(b.dataset.tab).hidden=!on}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab))
+function controls(){
+ $('prev').disabled=index===0;$('next').disabled=index===book.pages.length-1
+ $('count').textContent=$('script').value.length+' / 300'
+ $('make').disabled=!$('script').value.trim()
+ $('design').disabled=!hasAI||!edits?.[index]?.trim();$('ai').disabled=!hasAI
+ const p=book.pages[index]
+ $('mode').textContent=(edits[index]===p.script?p.mode:'手动编辑')+(p.topic?' · '+p.topic:'')
+ const ids=p.evidence_ids||[]
+ $('citations').hidden=!ids.length
+ $('quotes').replaceChildren()
+ ids.forEach((id,j)=>{
+  const quote=document.createElement('p')
+  quote.style.margin='10px 0'
+  quote.textContent='第 '+id+' 段　'+p.evidence[j]
+  $('quotes').append(quote)
+ })
+ $('basis').textContent=ids.length?'本次改写引用了 '+ids.length+' 段原文，请对照检查讲稿。':p.evidence.length?'教材关键词　'+p.evidence.join(' / '):'请根据校对原文编写讲稿。'
+}
+let timer,revision=0,boards={},currentRows=[],frameVersion=0,frameTimer
+const kinds={flow:'流程图',tree:'分类图',cycle:'循环图',bits:'位序列',versus:'双栏对比'}
+const rules={auto:'选自动后点击应用，恢复系统选择。',flow:'按顺序填 2–5 个步骤。',tree:'首行填总称，后面填 2–5 个分类。',cycle:'按循环顺序填 3–5 个环节。',versus:'依次填写左侧名称、左侧特征、右侧名称、右侧特征。',bits:'只填讲稿中出现的 3–16 位二进制数字。'}
+function draftShots(){
+ const script=$('script').value.trim()
+ return boards[index]?.script===script?boards[index].shots:null
+}
+function payload(shots=draftShots()){return {number:book.pages[index].number,script:$('script').value.trim(),shots}}
+function editState(){
+ const k=$('kind').value
+ $('rule').textContent=rules[k]+(k==='auto'||k==='bits'?'':' 每项最多 12 字。')
+ $('labels').hidden=$('shotTitle').hidden=k==='auto'
+}
+function paint(){
+ clearTimeout(frameTimer)
+ const version=++frameVersion
+ if(!$('story').open||!currentRows.length||!$('anim').checked)return
+ frameTimer=setTimeout(async()=>{
+  try{
+   const resp=await fetch('/frame/'+$('shotId').selectedIndex+'?percent='+$('scrub').value,{method:'POST',headers:{'X-Local-Book':'1','Content-Type':'application/json'},body:JSON.stringify(payload())})
+   if(!resp.ok)throw Error('无法预览，请检查分镜。')
+   const blob=await resp.blob()
+   if(version!==frameVersion)return
+   const img=$('frame');if(img.src)URL.revokeObjectURL(img.src)
+   img.src=URL.createObjectURL(blob);img.hidden=false
+  }catch(e){if(version===frameVersion)$('shotNote').textContent=e.message}
+ },75)
+}
+function drawEditor(){
+ $('frame').hidden=true
+ const j=$('shotId').selectedIndex,r=currentRows[j]
+ if(!r)return
+ $('shotLine').textContent=r.text
+ $('kind').value=kinds[r.kind]?r.kind:'auto'
+ $('shotTitle').value=r.title
+ $('labels').value=r.items.join('\n')
+ $('shotNote').textContent=''
+ editState();paint()
+}
+$('kind').onchange=editState;$('shotId').onchange=drawEditor
+$('scrub').oninput=paint;$('story').ontoggle=paint
+function displayShots(rows,selected=0){
+ currentRows=rows
+ $('shotId').replaceChildren(...rows.map((r,i)=>new Option((i+1)+' / '+rows.length+' · '+(kinds[r.kind]||r.title)+' · '+r.text.slice(0,12),i)))
+ $('shotId').selectedIndex=Math.min(selected,rows.length-1)
+ const count=rows.filter(r=>r.kind!=='read').length
+ $('visualHint').textContent=rows.length+' 个镜头，'+count+' 个动态图解，'+(rows.length-count)+' 个文字高亮。'
+ $('designInfo').textContent=hasAI?'规划只发送本页讲稿。分镜可单独调整，刷新页面会清空调整。':'可离线编辑和预览。AI 规划需要先连接 DeepSeek。'
+ drawEditor()
+}
+async function refreshShots(){
+ const version=++revision
+ if(!book||!$('script').value.trim()||!$('anim').checked)return
+ try{
+  const rows=await send('/storyboard',JSON.stringify(payload()),true)
+  if(version===revision)displayShots(rows)
+ }catch(e){if(version===revision)$('visualHint').textContent=e.message}
+}
+async function setShots(shots,selected=0){
+ const data=payload(shots),version=++revision
+ const rows=await send('/storyboard',JSON.stringify(data),true)
+ if(version!==revision)return
+ boards[index]={script:data.script,shots};clearVideo();displayShots(rows,selected)
+}
+$('applyShot').onclick=async()=>{
+ const j=$('shotId').selectedIndex
+ if(!currentRows[j])return
+ const specs=draftShots()?.slice()||currentRows.map(()=>null)
+ specs[j]=$('kind').value==='auto'?null:{text:currentRows[j].text,kind:$('kind').value,title:$('shotTitle').value.trim(),items:$('labels').value.split('\n').map(v=>v.trim()).filter(Boolean)}
+ try{await setShots(specs,j);$('shotNote').textContent='已应用，生成视频时将使用此分镜。'}catch(e){$('shotNote').textContent=e.message}
+}
+$('autoPlan').onclick=()=>{delete boards[index];clearVideo();refreshShots()}
+$('design').onclick=async()=>{
+ if(!hasAI||!confirm('向 DeepSeek 发送当前讲稿并规划分镜？可能产生 API 费用，成功后将更新分镜，不改动讲稿。'))return
+ wait(true);$('designInfo').textContent='正在规划画面…'
+ try{
+  const d=await send('/visual-plan',JSON.stringify(payload(null)),true)
+  if(!d.shots.some(Boolean))throw Error('模型没有返回可用的新图解，保留当前分镜。')
+  await setShots(d.shots)
+  $('designInfo').textContent='AI 已安排 '+d.shots.filter(Boolean).length+' 个镜头，其他镜头使用本机自动分镜。请逐句核对。'
+ }catch(e){$('designInfo').textContent=e.message}finally{wait(false)}
+}
+function refreshStyle(){
+ currentRows=[];frameVersion++;$('designInfo').textContent='';$('frame').hidden=true;$('shotId').replaceChildren();$('shotLine').textContent=''
+
+ $('story').hidden=!$('anim').checked
+ $('visualHint').textContent=$('anim').checked?'正在分析讲稿…':'保留教材原页，右侧逐句显示讲稿。'
+ clearTimeout(timer);revision++
+ if($('anim').checked&&$('script').value.trim())timer=setTimeout(refreshShots,200)
+ else if($('anim').checked)$('visualHint').textContent='填写讲稿后可查看分镜。'
+}
+$('anim').onchange=$('still').onchange=()=>{clearVideo();refreshStyle()}
+function clearVideo(){$('player').pause();$('result').hidden=true}
+function show(i){
+ status('');index=i;clearVideo()
+ const p=book.pages[i],url='/books/'+book.id+'/'+p.number+'.png'
+ $('page').src=url;$('jump').value=p.number;$('num').textContent=p.number
+ $('script').value=edits[i];$('source').value=sources[i];$('original').textContent=p.raw_text||'没有识别到文字。'
+ const changes=p.corrections.map(c=>c.old+' → '+c.new+'（'+c.count+' 处）').join('，')
+ $('fixes').textContent=(changes?'自动校对记录：'+changes+'。':'')+'请核对数字、代码、图注及专业术语。'
+ $('hint').textContent=(p.warning||'')+(changes?'已校对 '+p.corrections.reduce((n,c)=>n+c.count,0)+' 处术语。':'')+'在「校对原文」可改字和重新生成讲稿。'
+ $('images').textContent=p.images.length?'点击图片可下载原页中的对应区域。':'未检测到嵌入位图。矢量图请查看原页。'
+ p.images.forEach((v,j)=>{let a=document.createElement('a'),img=new Image();img.src=a.href=url+'?image='+j;img.loading='lazy';a.download='page'+p.number+'-'+(j+1)+'.png';a.append(img);$('images').append(a)})
+ tab('draft');controls();refreshStyle()
+}
+$('source').oninput=()=>{sources[index]=$('source').value}
+$('quote').onclick=()=>{edits[index]=sources[index].slice(0,180);show(index);$('mode').textContent='原文摘录'}
+async function rewrite(online){
+ const p=book.pages[index],text=sources[index].trim()
+ if(!text||text.length>12000)return status('请保留 1 到 12000 字的校对文本。',true)
+ if(online&&!confirm('将本页校对文字发送给 DeepSeek 生成讲稿，可能产生 API 费用。确认有权发送并继续？'))return
+ if(edits[index]!==p.script&&!confirm('重写会替换你编辑的讲稿，确定继续吗？'))return
+ wait(true);status(online?'正在生成 AI 讲稿…':'正在匹配本页知识点…')
+ try{
+  const data=await send('/books/'+book.id+'/rewrite',JSON.stringify({number:p.number,text,online}),true)
+  Object.assign(p,{evidence_ids:[]},data,{text});edits[index]=p.script;sources[index]=text;show(index)
+ }catch(e){status(e.message,true)}finally{wait(false)}
+}
+$('offline').onclick=()=>rewrite(false)
+$('ai').onclick=()=>rewrite(true)
+$('script').oninput=()=>{delete boards[index];edits[index]=$('script').value;controls();clearVideo();refreshStyle()}
+$('reset').onclick=()=>{$('script').value=book.pages[index].script;$('script').oninput()}
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1)
+$('jump').onchange=()=>{const i=book.pages.findIndex(p=>p.number===+$('jump').value);show(i<0?index:i)}
+$('back').onclick=()=>{clearVideo();$('work').hidden=true;$('home').hidden=false;history.replaceState(null,'','/');book=null;$('voice').checked=false;$('voice').onchange();status('')}
+$('voice').onchange=()=>{$('privacy').textContent=$('voice').checked?'已有相同讲稿时复用配音，否则将当前讲稿发送到微软在线配音。请确保有权发送。':'默认无声。勾选后优先复用本教材相同讲稿的配音。';clearVideo()}
+$('make').onclick=async()=>{
+ const number=book.pages[index].number,voice=$('voice').checked,animated=$('anim').checked
+ wait(true);clearVideo();status((voice?'正在准备配音，':'')+(animated?'正在逐帧生成教学动画，请保持窗口打开…':'正在合成原页讲读视频…'))
+ try{
+ const d=await send('/books/'+book.id+'/lesson',JSON.stringify({...payload(),voice,animated}),true)
+ $('timeline').href=d.url+'timeline.json';$('mp4').href=$('player').src=d.url+'lesson.mp4';$('srt').href=d.url+'lesson.srt'
+ $('videoTitle').textContent='第 '+number+' 页 · '+(animated?'教学动画':'原页讲读')+' · '+(voice?'中文配音':'无声字幕')+' · '+(d.ms/1000).toFixed(1)+' 秒'
+ status('');$('result').hidden=false;$('result').scrollIntoView({behavior:'smooth'})
+ }catch(e){status(e.message,true)}finally{wait(false)}
+}
+fetch('/recovered',{headers:{'X-Local-Book':'1'}}).then(r=>r.json()).then(items=>{
+ for(const item of items){
+  const a=document.createElement('button')
+  a.textContent=item.name+' →'
+  a.onclick=()=>location.assign('/?book='+item.id)
+  $('restoreLinks').append(a)
+  $('restored').hidden=false
+ }
+}).catch(()=>{})
+const saved=new URLSearchParams(location.search).get('book')
+if(saved&&/^[0-9a-f]{32}$/.test(saved)){
+ wait(true)
+ fetch('/books/'+saved+'/document.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(displayBook).catch(()=>status('未找到这份教材，请重新上传。',true)).finally(()=>wait(false))
+}
+</script></body></html>
